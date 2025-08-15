@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Huỳnh Thịnh — Giới thiệu bản thân</title>
+  <meta name="description" content="Trang giới thiệu cá nhân: hồ sơ, kỹ năng, dự án và liên hệ." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #121a2b;
+      --muted: #8aa0b4;
+      --text: #e6edf3;
+      --accent: #7c5cff;
+      --accent-2: #22c55e;
+      --border: #22304a;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    
+    :root.light {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --muted: #5b6b7b;
+      --text: #0f172a;
+      --accent: #6d28d9;
+      --accent-2: #16a34a;
+      --border: #e5e7eb;
+      --shadow: 0 10px 24px rgba(2,6,23,.08);
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    a { color: inherit; text-decoration: none }
+    img { max-width: 100%; display: block }
+    .container { width: min(1120px, 92%); margin: 0 auto }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(8px);
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display:flex; align-items:center; justify-content: space-between; padding: 14px 0 }
+    .brand { display:flex; align-items:center; gap: 10px; font-weight: 700; letter-spacing:.2px }
+    .brand .dot { width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent) }
+    nav ul { display:flex; list-style:none; padding:0; margin:0; gap: 16px }
+    nav a { padding: 8px 12px; border-radius: 12px; border: 1px solid transparent }
+    nav a:hover { border-color: var(--border); background: color-mix(in srgb, var(--card) 60%, transparent) }
+    .actions { display:flex; gap: 8px; align-items:center }
+    .btn {
+      padding: 10px 14px; border-radius: 14px; border:1px solid var(--border); background: var(--card);
+      display:inline-flex; align-items:center; gap:8px; box-shadow: var(--shadow);
+    }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), #5b9dff); border: none; color:#fff }
+    .btn.ghost { background: transparent; border-color: var(--border) }
+    .toggle { cursor:pointer }
+
+    /* Hero */
+    .hero { padding: 64px 0 36px }
+    .hero-grid { display:grid; grid-template-columns: 1.2fr .8fr; gap: 36px; align-items:center }
+    .chip { display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; border:1px solid var(--border); color:var(--muted); font-size:13px }
+    .title { font-size: clamp(28px, 5vw, 48px); line-height:1.1; margin: 16px 0 }
+    .subtitle { color: var(--muted); font-size: clamp(14px, 2.2vw, 18px) }
+    .stats { display:flex; gap: 16px; margin-top: 18px }
+    .stat { padding:10px 12px; border:1px dashed var(--border); border-radius:12px; color:var(--muted); font-size:14px }
+    .avatar-card { background: var(--card); border:1px solid var(--border); padding: 18px; border-radius: 20px }
+    .avatar { aspect-ratio: 1 / 1; border-radius: 16px; overflow:hidden; border:1px solid var(--border) }
+
+    /* Sections */
+    section { padding: 32px 0 }
+    .section-title { font-size: 22px; margin-bottom: 16px }
+    .grid { display:grid; gap: 16px }
+    .grid.cols-2 { grid-template-columns: repeat(2, 1fr) }
+    .grid.cols-3 { grid-template-columns: repeat(3, 1fr) }
+
+    /* Cards */
+    .card { background: var(--card); border:1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow) }
+    .card h3 { margin-top: 0; font-size: 18px }
+    .muted { color: var(--muted) }
+
+    /* Skills */
+    .skill { display:grid; grid-template-columns: 1fr auto; align-items:center; gap: 8px }
+    .bar { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 25%, transparent); overflow:hidden; border:1px solid var(--border) }
+    .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0 }
+
+    /* Projects */
+    .project { display:grid; grid-template-columns: 120px 1fr; gap: 14px; align-items:center }
+    .thumb { aspect-ratio: 16/10; border-radius: 12px; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 40%, transparent), color-mix(in srgb, var(--accent-2) 40%, transparent)); border:1px solid var(--border) }
+
+    /* Contact */
+    form { display:grid; gap: 12px }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 12px; border:1px solid var(--border); background: var(--card); color: var(--text) }
+    textarea { min-height: 120px; resize: vertical }
+
+    /* Footer */
+    footer { padding: 32px 0 56px; color: var(--muted); text-align:center }
+
+    /* Back to top */
+    #backToTop {
+      position: fixed; right: 20px; bottom: 20px; opacity: 0; pointer-events: none; transition:.2s ease; z-index: 60;
+    }
+    #backToTop.show { opacity: 1; pointer-events: auto }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .grid.cols-2 { grid-template-columns: 1fr }
+      .grid.cols-3 { grid-template-columns: 1fr }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> <span>Huỳnh Thịnh</span></div>
+      <nav aria-label="Điều hướng chính">
+        <ul>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#skills">Kỹ năng</a></li>
+          <li><a href="#projects">Dự án</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+      <div class="actions">
+        <button id="themeToggle" class="btn ghost toggle" aria-label="Chuyển chủ đề">🌓</button>
+        <a class="btn primary" href="#contact">Kết nối</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="chip">Xin chào 👋 tôi là</span>
+        <h1 class="title">Huỳnh Thịnh — Web Developer</h1>
+        <p class="subtitle">Tôi xây dựng các sản phẩm web nhanh, đẹp và dễ mở rộng. Đặc biệt quan tâm đến hiệu năng, UX và tự động hoá.</p>
+        <div class="stats">
+          <div class="stat">3+ năm kinh nghiệm</div>
+          <div class="stat">Django • JS • MySQL</div>
+          <div class="stat">Sài Gòn, Việt Nam</div>
+        </div>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap">
+          <a class="btn" href="#projects">Xem dự án</a>
+          <a class="btn ghost" href="cv.pdf" download>CV (PDF)</a>
+        </div>
+      </div>
+      <div class="avatar-card">
+        <div class="avatar">
+          <!-- Ảnh đại diện: thay src bằng ảnh của bạn -->
+          <img src="thinh.png" alt="Ảnh chân dung" />
+        </div>
+        <p class="muted" style="margin:12px 4px 0">“Code sạch là sự tôn trọng dành cho người kế thừa.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container grid cols-2">
+      <div class="card">
+        <h2 class="section-title">Về tôi</h2>
+        <p>Tôi là lập trình viên full‑stack tập trung vào <strong>JavaScript</strong> và <strong>Django</strong>. Tôi thích biến ý tưởng thành sản phẩm có tác động thật, từ thiết kế database, API đến giao diện người dùng.</p>
+        <p class="muted">Ngoài công việc, tôi thích chụp ảnh, đọc sách và đạp xe quanh thành phố.</p>
+      </div>
+      <div class="card">
+        <h2 class="section-title">Thông tin nhanh</h2>
+        <ul style="margin:0; padding-left:18px">
+          <li>Đang tìm cơ hội freelance/remote</li>
+          <li>Ưu tiên dự án giáo dục, thương mại điện tử</li>
+          <li>Sẵn sàng thuyết trình/mentoring</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Kỹ năng chính</h2>
+      <div class="grid cols-2">
+        <div class="card">
+          <div class="skill"><strong>JavaScript / TypeScript</strong><span class="muted">85%</span></div>
+          <div class="bar"><div class="fill" data-fill="85"></div></div>
+          <div class="skill" style="margin-top:10px"><strong>Django / REST API</strong><span class="muted">80%</span></div>
+          <div class="bar"><div class="fill" data-fill="80"></div></div>
+          <div class="skill" style="margin-top:10px"><strong>HTML / CSS</strong><span class="muted">90%</span></div>
+          <div class="bar"><div class="fill" data-fill="90"></div></div>
+        </div>
+        <div class="card">
+          <div class="skill"><strong>MySQL / PostgreSQL</strong><span class="muted">75%</span></div>
+          <div class="bar"><div class="fill" data-fill="75"></div></div>
+          <div class="skill" style="margin-top:10px"><strong>Git / CI</strong><span class="muted">70%</span></div>
+          <div class="bar"><div class="fill" data-fill="70"></div></div>
+          <div class="skill" style="margin-top:10px"><strong>UX / Accessibility</strong><span class="muted">65%</span></div>
+          <div class="bar"><div class="fill" data-fill="65"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Dự án nổi bật</h2>
+      <div class="grid cols-3">
+        <article class="card project">
+          <div class="thumb" aria-hidden="true"></div>
+          <div>
+            <h3>E‑Commerce Mini</h3>
+            <p class="muted">Shop demo với giỏ hàng, thanh toán giả lập, admin Django.</p>
+            <a class="btn" href="#">Xem demo</a>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" aria-hidden="true"></div>
+          <div>
+            <h3>Blog & CMS</h3>
+            <p class="muted">Trình soạn thảo Markdown, tìm kiếm, phân quyền tác giả.</p>
+            <a class="btn" href="#">Xem mã nguồn</a>
+          </div>
+        </article>
+        <article class="card project">
+          <div class="thumb" aria-hidden="true"></div>
+          <div>
+            <h3>Dashboard Analytics</h3>
+            <p class="muted">Biểu đồ realtime, API REST, JWT, phân tích sự kiện.</p>
+            <a class="btn" href="#">Chi tiết</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container grid cols-2">
+      <div class="card">
+        <h2 class="section-title">Liên hệ</h2>
+        <p class="muted">Bạn có ý tưởng thú vị? Hãy nhắn cho tôi — tôi sẽ phản hồi trong 24h.</p>
+        <form id="contactForm" novalidate>
+          <div>
+            <label for="name">Họ và tên</label>
+            <input id="name" name="name" placeholder="Nguyễn Văn A" required />
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="ban@vidu.com" required />
+          </div>
+          <div>
+            <label for="message">Lời nhắn</label>
+            <textarea id="message" name="message" placeholder="Mô tả ngắn về dự án của bạn..." required></textarea>
+          </div>
+          <button class="btn primary" type="submit">Gửi</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2 class="section-title">Thông tin</h2>
+        <ul style="margin:0; padding-left:18px">
+          <li>Email: <a href="mailto:hello@example.com">hello@example.com</a></li>
+          <li>GitHub: <a href="#">github.com/ten-ban</a></li>
+          <li>LinkedIn: <a href="#">linkedin.com/in/ten-ban</a></li>
+          <li>Địa điểm: Quận 7, TP.HCM</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Huỳnh Thịnh — All rights reserved.</div>
+  </footer>
+
+  <button id="backToTop" class="btn" aria-label="Lên đầu trang">⬆️ Lên đầu</button>
+
+  <script>
+    // Dark / Light Theme Toggle with localStorage
+    const root = document.documentElement;
+    const key = 'portfolio-theme';
+    const saved = localStorage.getItem(key);
+    if (saved === 'light') root.classList.add('light');
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      root.classList.toggle('light');
+      localStorage.setItem(key, root.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // Animate skill bars on load
+    function animateBars() {
+      document.querySelectorAll('.fill').forEach(el => {
+        const v = el.getAttribute('data-fill');
+        el.animate([{ width: '0%' }, { width: v + '%' }], { duration: 900, easing: 'ease-out', fill: 'forwards' });
+      });
+    }
+    window.addEventListener('load', animateBars);
+
+    // Back to top
+    const toTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 600) toTop.classList.add('show'); else toTop.classList.remove('show');
+    });
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Contact form (demo only)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      if (!data.name || !data.email || !data.message) {
+        alert('Vui lòng điền đầy đủ thông tin.');
+        return;
+      }
+      // Demo: hiển thị dữ liệu thay vì gửi
+      alert('Cảm ơn ' + data.name + '!\nTôi sẽ liên hệ qua ' + data.email + ' sớm nhất.');
+      form.reset();
+    });
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
